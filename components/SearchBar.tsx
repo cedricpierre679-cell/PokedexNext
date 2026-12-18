@@ -11,7 +11,6 @@ export default function SearchBar({
 }) {
   const [query, setQuery] = useState("");
 
-  // Filtre côté client par nom ou par numéro
   const q = query.trim().toLowerCase();
   const filtered = pokemons.filter(
     (p) => p.name.includes(q) || String(p.id) === q

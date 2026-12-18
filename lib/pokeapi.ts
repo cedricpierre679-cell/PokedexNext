@@ -9,8 +9,8 @@ export type PokemonListItem = {
 export type PokemonDetail = {
   id: number;
   name: string;
-  height: number; // en décimètres
-  weight: number; // en hectogrammes
+  height: number; 
+  weight: number; 
   sprite: string;
   types: string[];
   stats: { name: string; value: number }[];
@@ -28,7 +28,6 @@ export async function getPokemonList(
   const data: { results: { name: string; url: string }[] } = await res.json();
 
   return data.results.map((p) => {
-    // L'id est la dernière partie de l'URL : .../pokemon/25/
     const id = Number(p.url.split("/").filter(Boolean).pop());
     return { id, name: p.name, sprite: spriteUrl(id) };
   });
